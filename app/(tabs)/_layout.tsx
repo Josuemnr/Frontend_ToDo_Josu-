@@ -5,44 +5,43 @@ import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
-//import StorybookUI from "../.rnstorybook";
-
-const SHOW_STORYBOOK = true; 
-
-//export default function RootLayout() {
-  //if (SHOW_STORYBOOK) {
-    //return <StorybookUI />;
-  //}
+import { useAppTheme, DARK } from '@/contexts/AppThemeContext';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const { isDark } = useAppTheme();
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: isDark ? DARK.accent : Colors[colorScheme ?? 'light'].tint,
+        tabBarInactiveTintColor: isDark ? '#4A6FA5' : undefined,
         headerShown: false,
         tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: isDark
+          ? { backgroundColor: DARK.tabBar, borderTopColor: DARK.border, borderTopWidth: 1 }
+          : undefined,
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: 'Tareas',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
         }}
       />
       <Tabs.Screen
         name="search"
         options={{
-          title: 'search',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Buscar',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="magnifyingglass" color={color} />,
         }}
       />
-       <Tabs.Screen
+      <Tabs.Screen
         name="about"
         options={{
-          title: 'about',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Perfil',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="person.fill" color={color} />,
         }}
       />
     </Tabs>
